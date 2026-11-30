@@ -1,0 +1,69 @@
+/* Visual polish only. No layout or logic changes. */
+html { scroll-behavior: smooth; }
+::selection { background: rgba(20, 184, 166, 0.3); }
+
+/* Cards and sections: rounder, softer shadow, lift on hover, fade-in */
+#root section,
+#root .card,
+#root .monitor {
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(8, 30, 48, 0.08), 0 14px 34px rgba(8, 30, 48, 0.14);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: p-rise 0.5s ease both;
+}
+#root section:hover,
+#root .card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(8, 30, 48, 0.1), 0 20px 44px rgba(8, 30, 48, 0.2);
+}
+#root section:nth-of-type(2) { animation-delay: 0.06s; }
+#root section:nth-of-type(3) { animation-delay: 0.12s; }
+#root section:nth-of-type(4) { animation-delay: 0.18s; }
+#root section:nth-of-type(5) { animation-delay: 0.24s; }
+
+/* Headings */
+#root h1 { letter-spacing: -0.02em; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.25); }
+#root section h2 {
+  padding-bottom: 8px;
+  border-bottom: 2px solid rgba(20, 184, 166, 0.35);
+}
+
+/* Form inputs */
+#root label { font-weight: 600; letter-spacing: 0.01em; }
+#root input,
+#root select {
+  border-radius: 12px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+#root input:hover,
+#root select:hover { border-color: #14b8a6; }
+#root input:focus,
+#root select:focus {
+  outline: none;
+  border-color: #14b8a6;
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.22);
+}
+
+/* Buttons */
+#root button {
+  border-radius: 12px;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+#root button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(15, 155, 146, 0.28);
+}
+#root button:active:not(:disabled) { transform: translateY(0); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(20, 184, 166, 0.45); border-radius: 8px; }
+
+@keyframes p-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #root section, #root .card, #root .monitor { animation: none; }
+  #root * { transition: none !important; }
+}

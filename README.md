@@ -15,7 +15,7 @@ Long financial forms (loan, KYC, insurance) confuse people. Many users give up b
 | Struggle score and live event log | Done |
 | Switch from form to wizard when the score passes 60 | Done |
 | Wizard steps | Rule-based placeholder (one step per section) |
-| WebSocket server | Planned (Week 3) |
+| WebSocket server (Node.js, ws) | Built and tested with a test client; browser connection planned |
 | LLM-generated wizard steps with output validation | Planned (Week 4) |
 | Session storage and deployment | Planned (Week 4) |
 

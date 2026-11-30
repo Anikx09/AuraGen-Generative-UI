@@ -67,3 +67,56 @@ html { scroll-behavior: smooth; }
   #root section, #root .card, #root .monitor { animation: none; }
   #root * { transition: none !important; }
 }
+/* ===== Polish v2: bolder look, CSS only ===== */
+
+/* Hero band: taller, glow, soft fade (no hard edge) */
+body::before {
+  height: 360px;
+  background:
+    radial-gradient(520px 220px at 85% 15%, rgba(63, 193, 185, 0.38), transparent 70%),
+    linear-gradient(135deg, var(--hero-a), var(--hero-b));
+  -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent);
+  mask-image: linear-gradient(to bottom, #000 65%, transparent);
+}
+
+/* Title */
+#root h1 { font-size: 2.6rem; font-weight: 800; }
+#root .subtitle { font-size: 1.05rem; }
+
+/* Live monitor: stronger look */
+#root .monitor {
+  background: linear-gradient(180deg, var(--card), var(--input));
+  border-left-width: 6px;
+}
+#root .meter { height: 16px; }
+#root .meter i { box-shadow: 0 0 14px rgba(63, 193, 185, 0.55); }
+#root .log li { transition: background 0.2s; }
+#root .log li:hover { background: var(--soft); }
+
+/* Section cards: accent top line + gradient number badge */
+#root section { border-top: 3px solid var(--accent); }
+#root section h2::before {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, var(--accent), var(--hero-b));
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(10, 127, 120, 0.35);
+}
+
+/* Labels and inputs */
+#root label {
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+}
+#root input,
+#root select { padding: 13px 14px; }
+
+/* Buttons */
+#root button.ghost:hover:not(:disabled) { background: var(--soft); }
+#root section + button,
+#root .card > button:not(.ghost) {
+  background: linear-gradient(135deg, var(--accent), var(--hero-b));
+  color: #ffffff;
+  border-color: transparent;
+}

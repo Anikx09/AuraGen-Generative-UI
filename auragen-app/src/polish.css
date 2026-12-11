@@ -1,0 +1,122 @@
+/* Visual polish only. No layout or logic changes. */
+html { scroll-behavior: smooth; }
+::selection { background: rgba(20, 184, 166, 0.3); }
+
+/* Cards and sections: rounder, softer shadow, lift on hover, fade-in */
+#root section,
+#root .card,
+#root .monitor {
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(8, 30, 48, 0.08), 0 14px 34px rgba(8, 30, 48, 0.14);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: p-rise 0.5s ease both;
+}
+#root section:hover,
+#root .card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(8, 30, 48, 0.1), 0 20px 44px rgba(8, 30, 48, 0.2);
+}
+#root section:nth-of-type(2) { animation-delay: 0.06s; }
+#root section:nth-of-type(3) { animation-delay: 0.12s; }
+#root section:nth-of-type(4) { animation-delay: 0.18s; }
+#root section:nth-of-type(5) { animation-delay: 0.24s; }
+
+/* Headings */
+#root h1 { letter-spacing: -0.02em; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.25); }
+#root section h2 {
+  padding-bottom: 8px;
+  border-bottom: 2px solid rgba(20, 184, 166, 0.35);
+}
+
+/* Form inputs */
+#root label { font-weight: 600; letter-spacing: 0.01em; }
+#root input,
+#root select {
+  border-radius: 12px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+#root input:hover,
+#root select:hover { border-color: #14b8a6; }
+#root input:focus,
+#root select:focus {
+  outline: none;
+  border-color: #14b8a6;
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.22);
+}
+
+/* Buttons */
+#root button {
+  border-radius: 12px;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+#root button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(15, 155, 146, 0.28);
+}
+#root button:active:not(:disabled) { transform: translateY(0); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(20, 184, 166, 0.45); border-radius: 8px; }
+
+@keyframes p-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #root section, #root .card, #root .monitor { animation: none; }
+  #root * { transition: none !important; }
+}
+/* ===== Polish v2: bolder look, CSS only ===== */
+
+/* Hero band: taller, glow, soft fade (no hard edge) */
+body::before {
+  height: 360px;
+  background:
+    radial-gradient(520px 220px at 85% 15%, rgba(63, 193, 185, 0.38), transparent 70%),
+    linear-gradient(135deg, var(--hero-a), var(--hero-b));
+  -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent);
+  mask-image: linear-gradient(to bottom, #000 65%, transparent);
+}
+
+/* Title */
+#root h1 { font-size: 2.6rem; font-weight: 800; }
+#root .subtitle { font-size: 1.05rem; }
+
+/* Live monitor: stronger look */
+#root .monitor {
+  background: linear-gradient(180deg, var(--card), var(--input));
+  border-left-width: 6px;
+}
+#root .meter { height: 16px; }
+#root .meter i { box-shadow: 0 0 14px rgba(63, 193, 185, 0.55); }
+#root .log li { transition: background 0.2s; }
+#root .log li:hover { background: var(--soft); }
+
+/* Section cards: accent top line + gradient number badge */
+#root section { border-top: 3px solid var(--accent); }
+#root section h2::before {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, var(--accent), var(--hero-b));
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(10, 127, 120, 0.35);
+}
+
+/* Labels and inputs */
+#root label {
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+}
+#root input,
+#root select { padding: 13px 14px; }
+
+/* Buttons */
+#root button.ghost:hover:not(:disabled) { background: var(--soft); }
+#root section + button,
+#root .card > button:not(.ghost) {
+  background: linear-gradient(135deg, var(--accent), var(--hero-b));
+  color: #ffffff;
+  border-color: transparent;
+}

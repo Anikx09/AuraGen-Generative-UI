@@ -12,12 +12,15 @@ Long financial forms (loan, KYC, insurance) confuse people. Many users give up b
 |---|---|
 | Loan form (18 fields, 5 sections) as React components | Done |
 | Behaviour tracker (mouse, rage clicks, hesitation) | Done |
-| Struggle score and live event log | Done |
+| Struggle score, live monitor and event log | Done |
 | Switch from form to wizard when the score passes 60 | Done |
-| Wizard steps | Rule-based placeholder (one step per section) |
-| WebSocket server (Node.js, ws) | Built and tested with a test client; browser connection planned |
-| LLM-generated wizard steps with output validation | Planned (Week 4) |
-| Session storage and deployment | Planned (Week 4) |
+| Wizard with progress bar and Back/Next | Done |
+| WebSocket server (Node.js, ws) | Built and tested with a test client |
+| Browser WebSocket client (reconnect and fallback status) | Built and tested, not connected to the app yet |
+| Wizard step prompt builder and output validator | Built and tested (8 checks) |
+| LLM call that creates the wizard steps | Not built |
+| Wizard steps in the app | Rule-based placeholder (one step per section) |
+| Session storage and deployment | Not built |
 
 ## How it works
 1. The user fills the long form.
